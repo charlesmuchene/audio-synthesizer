@@ -26,13 +26,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -40,55 +35,71 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.charlesmuchene.synthesizer.R
-
-private val PITCH_RANGE = 40f..3000f
-private val VOLUME_RANGE = 0f..1f
+import com.charlesmuchene.synthesizer.ui.stateholder.PITCH_RANGE
 
 @Composable
-fun ControlsPanel(modifier: Modifier = Modifier) {
+fun ControlsPanel(
+    frequency: Float,
+    volume: Float,
+    isPlaying: Boolean,
+    modifier: Modifier = Modifier,
+    onTogglePlay: () -> Unit,
+    onVolumeChange: (Float) -> Unit,
+    onFrequencyChange: (Float) -> Unit,
+) {
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
         val spacerWidth = 4.dp
-        PlayControl(modifier = Modifier.weight(.2f))
+        PlayControl(modifier = Modifier.weight(.2f), isPlaying = isPlaying, onToggle = onTogglePlay)
         Spacer(modifier = Modifier.width(spacerWidth))
-        PitchControl(modifier = Modifier.weight(.6f))
+        PitchControl(
+            modifier = Modifier.weight(.6f),
+            frequency = frequency,
+            onFrequencyChange = onFrequencyChange
+        )
         Spacer(modifier = Modifier.width(spacerWidth))
-        VolumeControl(modifier = Modifier.weight(.2f))
+        VolumeControl(
+            modifier = Modifier.weight(.2f),
+            volume = volume,
+            onVolumeChange = onVolumeChange
+        )
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PitchControl(modifier: Modifier = Modifier) {
-    val state = remember { SliderState(value = PITCH_RANGE.start, valueRange = PITCH_RANGE) }
-    val text = stringResource(R.string.frequency, state.value)
-    PitchControlContent(state = state, text = text, modifier = modifier)
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun PitchControlContent(state: SliderState, text: String, modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(text = text)
-        Slider(state = state)
-    }
-}
-
-@Composable
-private fun PlayControl(modifier: Modifier = Modifier) {
-    var isPlaying by remember { mutableStateOf(false) }
-    PlayControlContent(
+private fun PitchControl(
+    frequency: Float,
+    onFrequencyChange: (Float) -> Unit, modifier: Modifier = Modifier
+) {
+    val text = stringResource(R.string.frequency, frequency)
+    PitchControlContent(
+        value = frequency,
+        text = text,
         modifier = modifier,
-        isPlaying = isPlaying,
-        onToggle = { isPlaying = !isPlaying }
+        onValueChange = onFrequencyChange
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun PlayControlContent(
+private fun PitchControlContent(
+    value: Float,
+    text: String,
+    modifier: Modifier = Modifier,
+    onValueChange: (Float) -> Unit,
+) {
+    Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(text = text)
+        Slider(value = value, onValueChange = onValueChange, valueRange = PITCH_RANGE)
+    }
+}
+
+@Composable
+private fun PlayControl(
     isPlaying: Boolean,
     onToggle: () -> Unit,
     modifier: Modifier = Modifier,
@@ -127,15 +138,11 @@ private fun PlayControlContent(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun VolumeControl(modifier: Modifier = Modifier) {
-    val state =
-        remember { SliderState(value = VOLUME_RANGE.endInclusive, valueRange = VOLUME_RANGE) }
-    VolumeControlContent(state = state, modifier = modifier)
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun VolumeControlContent(state: SliderState, modifier: Modifier = Modifier) {
+private fun VolumeControl(
+    volume: Float,
+    modifier: Modifier = Modifier,
+    onVolumeChange: (Float) -> Unit,
+) {
     Column(
         modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -149,7 +156,8 @@ private fun VolumeControlContent(state: SliderState, modifier: Modifier = Modifi
             contentAlignment = Alignment.Center
         ) {
             Slider(
-                state = state,
+                value = volume,
+                onValueChange = onVolumeChange,
                 modifier = Modifier
                     .width(this.maxHeight)
                     .rotate(-90f)

@@ -18,32 +18,36 @@ import com.charlesmuchene.synthesizer.models.AllWavetables
 import com.charlesmuchene.synthesizer.models.Wavetable
 
 @Composable
-fun WavetablePanel(modifier: Modifier = Modifier) {
+fun WavetablePanel(modifier: Modifier = Modifier, onSelect: (Wavetable) -> Unit) {
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        WavetableSelectionButtons()
+        WavetableSelectionButtons(onSelect = onSelect)
     }
 }
 
 @Composable
-fun WavetableSelectionButtons(modifier: Modifier = Modifier) {
+fun WavetableSelectionButtons(modifier: Modifier = Modifier, onSelect: (Wavetable) -> Unit) {
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text = stringResource(R.string.wavetable))
         Spacer(modifier = Modifier.height(8.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             for (wavetable in AllWavetables) {
-                WavetableButton(wavetable = wavetable)
+                WavetableButton(wavetable = wavetable, onClick = onSelect)
             }
         }
     }
 }
 
 @Composable
-fun WavetableButton(modifier: Modifier = Modifier, wavetable: Wavetable) {
-    Button(modifier = modifier, onClick = {}) {
+fun WavetableButton(
+    wavetable: Wavetable,
+    modifier: Modifier = Modifier,
+    onClick: (Wavetable) -> Unit
+) {
+    Button(modifier = modifier, onClick = { onClick(wavetable) }) {
         Text(text = wavetable.name)
     }
 }
