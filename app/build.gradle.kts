@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.charlesmuchene.audio"
+    namespace = "com.charlesmuchene.synthesizer"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.charlesmuchene.audio"
+        applicationId = "com.charlesmuchene.synthesizer"
         minSdk = 33
         targetSdk = 36
         versionCode = 1
