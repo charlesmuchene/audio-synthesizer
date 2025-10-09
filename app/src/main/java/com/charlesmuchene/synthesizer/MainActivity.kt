@@ -60,6 +60,10 @@ fun MainScreen(modifier: Modifier = Modifier, stateHolder: WavetableStateHolder)
             onFrequencyChange = stateHolder::onFrequencyChange,
         )
         Spacer(modifier = Modifier.height(4.dp))
-        WavetablePanel(modifier = Modifier.weight(.5f), onSelect = stateHolder::onWavetableChange)
+        WavetablePanel(
+            modifier = Modifier.weight(.5f),
+            wavetable = stateHolder.wavetable,
+            onSelect = stateHolder::onWavetableChange
+        )
     }
 }

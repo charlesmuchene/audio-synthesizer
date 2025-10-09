@@ -36,11 +36,11 @@ class WavetableStateHolder(
     var volume by mutableFloatStateOf(.3f)
         private set
 
-    var selectedWavetable by mutableStateOf<Wavetable>(Sine)
+    var wavetable by mutableStateOf<Wavetable>(Sine)
         private set
 
     fun onWavetableChange(newWavetable: Wavetable) {
-        selectedWavetable = newWavetable
+        wavetable = newWavetable
         scope.launch {
             synthesizer.setWavetable(newWavetable)
         }
