@@ -1,0 +1,38 @@
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea/caches
+.idea/libraries
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+
+# macOS files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build files
+/build
+.gradle
+/captures
+.externalNativeBuild
+.cxx
+
+# Local properties
+local.properties
+
+# Build output
+/out/
+/target/
+
+# APKs
+*.apk
+*.aab
+
+# Keystore
+*.keystore
+*.jks
