@@ -11,6 +11,8 @@ This is a simple wavetable synthesizer application for Android. It allows users 
 
 ## Tech Stack
 
+<img src="tech.png" alt="Tech Stack" style="border-radius: 15px;">
+
 *   **Kotlin:** The primary programming language.
 *   **Jetpack Compose:** For building the user interface declaratively.
 *   **ViewModel & State Hoisting:** To manage UI state and business logic.
