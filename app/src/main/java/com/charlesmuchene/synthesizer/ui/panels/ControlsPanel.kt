@@ -22,7 +22,6 @@ import androidx.compose.material.icons.automirrored.filled.VolumeOff
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.Slider
@@ -35,7 +34,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.charlesmuchene.synthesizer.R
-import com.charlesmuchene.synthesizer.ui.stateholder.PITCH_RANGE
+import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolder
 
 @Composable
 fun ControlsPanel(
@@ -69,13 +68,13 @@ fun ControlsPanel(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PitchControl(
     frequency: Float,
     onFrequencyChange: (Float) -> Unit, modifier: Modifier = Modifier
 ) {
-    val text = stringResource(R.string.frequency, frequency)
+    val frequencyInHz = WavetableStateHolder.linearToExponential(frequency)
+    val text = stringResource(R.string.frequency, frequencyInHz)
     PitchControlContent(
         value = frequency,
         text = text,
@@ -84,7 +83,6 @@ private fun PitchControl(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PitchControlContent(
     value: Float,
@@ -94,7 +92,7 @@ private fun PitchControlContent(
 ) {
     Column(modifier = modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(text = text)
-        Slider(value = value, onValueChange = onValueChange, valueRange = PITCH_RANGE)
+        Slider(value = value, onValueChange = onValueChange)
     }
 }
 
@@ -136,7 +134,6 @@ private fun PlayControl(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun VolumeControl(
     volume: Float,

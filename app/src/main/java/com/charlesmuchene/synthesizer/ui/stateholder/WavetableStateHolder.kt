@@ -27,7 +27,7 @@ class WavetableStateHolder(
 
     private val scope = CoroutineScope(viewModelScope.coroutineContext + dispatcher)
 
-    var frequency by mutableFloatStateOf((MAX_FREQ - MIN_FREQ) / 3)
+    var frequency by mutableFloatStateOf(0.5f)
         private set
 
     var isPlaying by mutableStateOf(false)
@@ -36,11 +36,11 @@ class WavetableStateHolder(
     var volume by mutableFloatStateOf(.3f)
         private set
 
-    var wavetable by mutableStateOf<Wavetable>(Sine)
+    var selectedWavetable by mutableStateOf<Wavetable>(Sine)
         private set
 
     fun onWavetableChange(newWavetable: Wavetable) {
-        wavetable = newWavetable
+        selectedWavetable = newWavetable
         scope.launch {
             synthesizer.setWavetable(newWavetable)
         }

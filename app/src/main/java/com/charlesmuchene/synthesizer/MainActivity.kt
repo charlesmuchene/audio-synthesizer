@@ -14,7 +14,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.charlesmuchene.synthesizer.domain.WavetableSynthesizerImpl
+import com.charlesmuchene.synthesizer.domain.DefaultWavetableSynthesizer
 import com.charlesmuchene.synthesizer.ui.panels.ControlsPanel
 import com.charlesmuchene.synthesizer.ui.panels.WavetablePanel
 import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolder
@@ -24,7 +24,7 @@ import com.charlesmuchene.synthesizer.ui.theme.SynthesizerTheme
 class MainActivity : ComponentActivity() {
 
     private val wavetableStateHolder by viewModels<WavetableStateHolder>(factoryProducer = {
-        WavetableViewModelFactory(synthesizer = WavetableSynthesizerImpl())
+        WavetableViewModelFactory(synthesizer = DefaultWavetableSynthesizer())
     })
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,7 +62,7 @@ fun MainScreen(modifier: Modifier = Modifier, stateHolder: WavetableStateHolder)
         Spacer(modifier = Modifier.height(4.dp))
         WavetablePanel(
             modifier = Modifier.weight(.5f),
-            wavetable = stateHolder.wavetable,
+            wavetable = stateHolder.selectedWavetable,
             onSelect = stateHolder::onWavetableChange
         )
     }

@@ -46,7 +46,7 @@ fun WavetableSelectionButtons(
             for (table in AllWavetables) {
                 WavetableButton(
                     onClick = onSelect,
-                    wavetable = wavetable,
+                    wavetable = table,
                     isSelected = wavetable == table,
                 )
             }
