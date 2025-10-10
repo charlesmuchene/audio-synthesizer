@@ -9,6 +9,8 @@ val AllWavetables: List<Wavetable> = Wavetable::class.sealedSubclasses.mapNotNul
  * A digital blueprint for a sound wave.
  *
  * A lookup table that stores the shape of a single cycle of a specific waveform.
+ *
+ * NB: When you change the [id] here, remember to change in the native lib.
  */
 sealed interface Wavetable {
     val id: Int

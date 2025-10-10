@@ -19,7 +19,7 @@ import com.charlesmuchene.synthesizer.domain.SynthesizerLifecycleObserver
 import com.charlesmuchene.synthesizer.ui.panels.ControlsPanel
 import com.charlesmuchene.synthesizer.ui.panels.WavetablePanel
 import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolder
-import com.charlesmuchene.synthesizer.ui.stateholder.WavetableViewModelFactory
+import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolderFactory
 import com.charlesmuchene.synthesizer.ui.theme.SynthesizerTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,7 +28,7 @@ class MainActivity : ComponentActivity() {
     private val synthesizerObserver = SynthesizerLifecycleObserver(synthesizer)
 
     private val wavetableStateHolder by viewModels<WavetableStateHolder>(factoryProducer = {
-        WavetableViewModelFactory(synthesizer = synthesizer)
+        WavetableStateHolderFactory(synthesizer = synthesizer)
     })
 
     override fun onCreate(savedInstanceState: Bundle?) {

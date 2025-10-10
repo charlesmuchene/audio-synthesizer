@@ -9,7 +9,7 @@ class NativeWavetableSynthesizer(
     private val dispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : WavetableSynthesizer {
 
-    private var handle = 0L
+    private var handle: Long = 0L
     private val mutex = Any()
 
     private external fun nativeCreate(): Long
