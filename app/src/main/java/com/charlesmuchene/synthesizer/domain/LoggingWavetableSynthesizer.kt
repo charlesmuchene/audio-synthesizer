@@ -3,7 +3,7 @@ package com.charlesmuchene.synthesizer.domain
 import com.charlesmuchene.synthesizer.models.Wavetable
 import timber.log.Timber
 
-class DefaultWavetableSynthesizer : WavetableSynthesizer {
+class LoggingWavetableSynthesizer : WavetableSynthesizer {
     override suspend fun play() {
         Timber.d("Synthesizer starting")
     }
