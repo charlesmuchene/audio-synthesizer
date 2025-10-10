@@ -28,7 +28,7 @@ namespace synthesizer {
         bool isPlaying_ = false;
         Wavetable wavetable_ = Wavetable::SINE;
         float frequency_ = 440.0f;
-        float volume_ = 0.0f;
+        float volume_ = -53.33f;
     };
 
 } // namespace synthesizer
