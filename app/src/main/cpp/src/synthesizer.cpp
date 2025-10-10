@@ -45,8 +45,8 @@ namespace synthesizer {
         LOGD("Frequency set to: %f Hz", frequency_);
     }
 
-    void Synthesizer::setVolume(float volumeInDb) {
-        volume_ = volumeInDb;
+    void Synthesizer::setVolume(float volumeIndB) {
+        volume_ = volumeIndB;
         LOGD("Volume set to: %f dB", volume_);
     }
 

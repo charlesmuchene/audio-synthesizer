@@ -17,6 +17,8 @@ import kotlin.math.pow
 
 internal const val MIN_FREQ = 40f
 internal const val MAX_FREQ = 3000f
+internal const val MIN_VOLUME_DB = -80f
+internal const val MAX_VOLUME_DB = 0f
 
 class WavetableStateHolder(
     private val synthesizer: WavetableSynthesizer,
@@ -53,7 +55,7 @@ class WavetableStateHolder(
     fun onVolumeChange(newVolume: Float) {
         volume = newVolume
         viewModelScope.launch(dispatcher) {
-            synthesizer.setVolume(newVolume)
+            synthesizer.setVolume(linearToDecibels(newVolume))
         }
     }
 
@@ -99,6 +101,28 @@ class WavetableStateHolder(
         fun exponentialToLinear(frequency: Float): Float {
             val coercedFrequency = frequency.coerceIn(MIN_FREQ, MAX_FREQ)
             return ln(coercedFrequency / MIN_FREQ) / LOG_FREQ_RATIO
+        }
+
+        /**
+         * Converts a linear value (0.0 to 1.0) to decibels.
+         *
+         * @param value The linear value, typically from a slider.
+         * @return The value in decibels.
+         */
+        fun linearToDecibels(value: Float): Float {
+            val normalizedValue = value.coerceIn(0f, 1f)
+            return MIN_VOLUME_DB + (MAX_VOLUME_DB - MIN_VOLUME_DB) * normalizedValue
+        }
+
+        /**
+         * Converts a decibel value to its linear (0.0 to 1.0) representation.
+         *
+         * @param decibels The value in decibels.
+         * @return The linear value (0.0 to 1.0), typically for a slider.
+         */
+        fun decibelsToLinear(decibels: Float): Float {
+            val coercedDb = decibels.coerceIn(MIN_VOLUME_DB, MAX_VOLUME_DB)
+            return (coercedDb - MIN_VOLUME_DB) / (MAX_VOLUME_DB - MIN_VOLUME_DB)
         }
     }
 }

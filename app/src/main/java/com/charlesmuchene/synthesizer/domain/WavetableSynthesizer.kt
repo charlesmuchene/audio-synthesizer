@@ -11,5 +11,5 @@ interface WavetableSynthesizer {
     val isPlaying: Flow<Boolean>
     suspend fun setWavetable(wavetable: Wavetable)
     suspend fun setFrequency(frequencyInHz: Float)
-    suspend fun setVolume(volumeInDb: Float)
+    suspend fun setVolume(volumeIndB: Float)
 }

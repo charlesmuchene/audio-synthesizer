@@ -24,7 +24,7 @@ class NativeWavetableSynthesizer(
     private external fun nativeIsPlaying(handle: Long): Boolean
     private external fun nativeSetWavetable(handle: Long, wavetable: Int)
     private external fun nativeSetFrequency(handle: Long, frequencyInHz: Float)
-    private external fun nativeSetVolume(handle: Long, volumeInDb: Float)
+    private external fun nativeSetVolume(handle: Long, volumeIndB: Float)
 
     override fun create() {
         handle = nativeCreate()
@@ -37,14 +37,14 @@ class NativeWavetableSynthesizer(
     override suspend fun play() = withContext(dispatcher) {
         synchronized(mutex) {
             nativePlay(handle)
-            _isPlaying.value = true
+            _isPlaying.value = nativeIsPlaying(handle)
         }
     }
 
     override suspend fun stop() = withContext(dispatcher) {
         synchronized(mutex) {
             nativeStop(handle)
-            _isPlaying.value = false
+            _isPlaying.value = nativeIsPlaying(handle)
         }
     }
 
@@ -60,9 +60,9 @@ class NativeWavetableSynthesizer(
         }
     }
 
-    override suspend fun setVolume(volumeInDb: Float) = withContext(dispatcher) {
+    override suspend fun setVolume(volumeIndB: Float) = withContext(dispatcher) {
         synchronized(mutex) {
-            nativeSetVolume(handle, volumeInDb)
+            nativeSetVolume(handle, volumeIndB)
         }
     }
 

@@ -23,7 +23,7 @@ namespace synthesizer {
 
         void setFrequency(float frequencyInHz);
 
-        void setVolume(float volumeInDb);
+        void setVolume(float volumeIndB);
 
     private:
         bool isPlaying_ = false;
