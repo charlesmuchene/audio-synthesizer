@@ -9,23 +9,16 @@ import androidx.lifecycle.viewModelScope
 import com.charlesmuchene.synthesizer.models.Sine
 import com.charlesmuchene.synthesizer.models.Wavetable
 import com.charlesmuchene.synthesizer.domain.WavetableSynthesizer
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.math.ln
 import kotlin.math.pow
 
 internal const val MIN_FREQ = 40f
 internal const val MAX_FREQ = 3000f
-internal val PITCH_RANGE = MIN_FREQ..MAX_FREQ
 
 class WavetableStateHolder(
-    private val synthesizer: WavetableSynthesizer,
-    dispatcher: CoroutineDispatcher = Dispatchers.Default
+    private val synthesizer: WavetableSynthesizer
 ) : ViewModel() {
-
-    private val scope = CoroutineScope(viewModelScope.coroutineContext + dispatcher)
 
     var frequency by mutableFloatStateOf(0.5f)
         private set
@@ -41,45 +34,34 @@ class WavetableStateHolder(
 
     fun onWavetableChange(newWavetable: Wavetable) {
         selectedWavetable = newWavetable
-        scope.launch {
+        viewModelScope.launch {
             synthesizer.setWavetable(newWavetable)
         }
     }
 
     fun onVolumeChange(newVolume: Float) {
         volume = newVolume
-        scope.launch {
+        viewModelScope.launch {
             synthesizer.setVolume(newVolume)
         }
     }
 
     fun onFrequencyChange(newFrequency: Float) {
         frequency = newFrequency
-        scope.launch {
+        viewModelScope.launch {
             synthesizer.setFrequency(linearToExponential(newFrequency))
         }
     }
 
-
     fun togglePlay() {
-        if (isPlaying) {
-            pause()
-        } else {
-            play()
-        }
-    }
-
-    private fun play() {
-        isPlaying = true
-        scope.launch {
-            synthesizer.play()
-        }
-    }
-
-    private fun pause() {
-        isPlaying = false
-        scope.launch {
-            synthesizer.stop()
+        viewModelScope.launch {
+            if (synthesizer.isPlaying()) {
+                synthesizer.stop()
+                isPlaying = false
+            } else {
+                synthesizer.play()
+                isPlaying = true
+            }
         }
     }
 

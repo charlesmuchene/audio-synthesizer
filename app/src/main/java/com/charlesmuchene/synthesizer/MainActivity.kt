@@ -14,7 +14,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.charlesmuchene.synthesizer.domain.LoggingWavetableSynthesizer
+import com.charlesmuchene.synthesizer.domain.NativeWavetableSynthesizer
+import com.charlesmuchene.synthesizer.domain.SynthesizerLifecycleObserver
 import com.charlesmuchene.synthesizer.ui.panels.ControlsPanel
 import com.charlesmuchene.synthesizer.ui.panels.WavetablePanel
 import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolder
@@ -23,12 +24,16 @@ import com.charlesmuchene.synthesizer.ui.theme.SynthesizerTheme
 
 class MainActivity : ComponentActivity() {
 
+    private val synthesizer = NativeWavetableSynthesizer()
+    private val synthesizerObserver = SynthesizerLifecycleObserver(synthesizer)
+
     private val wavetableStateHolder by viewModels<WavetableStateHolder>(factoryProducer = {
-        WavetableViewModelFactory(synthesizer = LoggingWavetableSynthesizer())
+        WavetableViewModelFactory(synthesizer = synthesizer)
     })
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        lifecycle.addObserver(synthesizerObserver)
         enableEdgeToEdge()
         setContent {
             SynthesizerTheme {
