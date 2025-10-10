@@ -6,9 +6,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.charlesmuchene.synthesizer.domain.WavetableSynthesizer
 import com.charlesmuchene.synthesizer.models.Sine
 import com.charlesmuchene.synthesizer.models.Wavetable
-import com.charlesmuchene.synthesizer.domain.WavetableSynthesizer
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlin.math.ln
 import kotlin.math.pow
@@ -17,7 +19,8 @@ internal const val MIN_FREQ = 40f
 internal const val MAX_FREQ = 3000f
 
 class WavetableStateHolder(
-    private val synthesizer: WavetableSynthesizer
+    private val synthesizer: WavetableSynthesizer,
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Main
 ) : ViewModel() {
 
     var frequency by mutableFloatStateOf(0.5f)
@@ -32,35 +35,41 @@ class WavetableStateHolder(
     var selectedWavetable by mutableStateOf<Wavetable>(Sine)
         private set
 
+    init {
+        viewModelScope.launch(dispatcher) {
+            synthesizer.isPlaying.collect {
+                isPlaying = it
+            }
+        }
+    }
+
     fun onWavetableChange(newWavetable: Wavetable) {
         selectedWavetable = newWavetable
-        viewModelScope.launch {
+        viewModelScope.launch(dispatcher) {
             synthesizer.setWavetable(newWavetable)
         }
     }
 
     fun onVolumeChange(newVolume: Float) {
         volume = newVolume
-        viewModelScope.launch {
+        viewModelScope.launch(dispatcher) {
             synthesizer.setVolume(newVolume)
         }
     }
 
     fun onFrequencyChange(newFrequency: Float) {
         frequency = newFrequency
-        viewModelScope.launch {
+        viewModelScope.launch(dispatcher) {
             synthesizer.setFrequency(linearToExponential(newFrequency))
         }
     }
 
     fun togglePlay() {
-        viewModelScope.launch {
-            if (synthesizer.isPlaying()) {
+        viewModelScope.launch(dispatcher) {
+            if (isPlaying) {
                 synthesizer.stop()
-                isPlaying = false
             } else {
                 synthesizer.play()
-                isPlaying = true
             }
         }
     }

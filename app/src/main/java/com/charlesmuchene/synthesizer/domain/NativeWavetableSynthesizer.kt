@@ -3,6 +3,8 @@ package com.charlesmuchene.synthesizer.domain
 import com.charlesmuchene.synthesizer.models.Wavetable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.withContext
 
 class NativeWavetableSynthesizer(
@@ -11,6 +13,9 @@ class NativeWavetableSynthesizer(
 
     private var handle: Long = 0L
     private val mutex = Any()
+
+    private val _isPlaying = MutableStateFlow(false)
+    override val isPlaying: Flow<Boolean> = _isPlaying
 
     private external fun nativeCreate(): Long
     private external fun nativeDestroy(handle: Long)
@@ -32,18 +37,14 @@ class NativeWavetableSynthesizer(
     override suspend fun play() = withContext(dispatcher) {
         synchronized(mutex) {
             nativePlay(handle)
+            _isPlaying.value = true
         }
     }
 
     override suspend fun stop() = withContext(dispatcher) {
         synchronized(mutex) {
             nativeStop(handle)
-        }
-    }
-
-    override suspend fun isPlaying(): Boolean = withContext(dispatcher) {
-        synchronized(mutex) {
-            return@withContext nativeIsPlaying(handle)
+            _isPlaying.value = false
         }
     }
 
