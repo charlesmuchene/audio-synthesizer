@@ -1,17 +1,10 @@
 #pragma once
 #include <memory>
+#include "wavetable.h"
 #include "audio-player.h"
 #include "audio-source.h"
 
 namespace synthesizer {
-
-    enum class Wavetable {
-        SINE,
-        SQUARE,
-        SAWTOOTH,
-        TRIANGLE,
-        NOISE
-    };
 
     constexpr auto sampleRate = 48000; // 48kHz
 
