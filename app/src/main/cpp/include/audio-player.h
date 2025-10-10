@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 namespace synthesizer {
 
     class AudioPlayer {
@@ -7,7 +9,7 @@ namespace synthesizer {
         AudioPlayer() = default;
         virtual ~AudioPlayer() = default;
 
-        virtual void play() = 0;
+        virtual int32_t play() = 0;
         virtual void stop() = 0;
     };
 

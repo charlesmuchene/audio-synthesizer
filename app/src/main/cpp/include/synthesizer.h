@@ -1,4 +1,7 @@
 #pragma once
+#include <memory>
+#include "audio-player.h"
+#include "audio-source.h"
 
 namespace synthesizer {
 
@@ -10,8 +13,11 @@ namespace synthesizer {
         NOISE
     };
 
+    constexpr auto sampleRate = 48000; // 48kHz
+
     class Synthesizer {
     public:
+        Synthesizer();
         void play();
 
         void stop();
@@ -29,6 +35,8 @@ namespace synthesizer {
         Wavetable wavetable_ = Wavetable::SINE;
         float frequency_ = 440.0f;
         float volume_ = -53.33f;
+        std::shared_ptr<AudioSource> oscillator_;
+        std::unique_ptr<AudioPlayer> player_;
     };
 
 } // namespace synthesizer

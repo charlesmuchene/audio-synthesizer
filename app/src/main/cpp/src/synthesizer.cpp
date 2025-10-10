@@ -1,10 +1,12 @@
-#include "synthesizer/synthesizer.h"
-#include "synthesizer/logger.h"
+#include "synthesizer.h"
+#include "logger.h"
+#include "oscillator.h"
+#include "oboe-player.h"
 
 namespace synthesizer {
 
     namespace {
-        constexpr const char* wavetableToString(Wavetable wavetable) {
+        constexpr const char *wavetableToString(Wavetable wavetable) {
             switch (wavetable) {
                 case Wavetable::SINE:
                     return "Sine";
@@ -20,13 +22,23 @@ namespace synthesizer {
         }
     } // namespace
 
+    Synthesizer::Synthesizer()
+            : oscillator_{std::make_shared<A4Oscillator>(sampleRate)},
+              player_{std::make_unique<OboePlayer>(oscillator_, sampleRate)} {}
+
     void Synthesizer::play() {
-        isPlaying_ = true;
-        LOGD("Playback started");
+        const auto result = player_->play();
+        if (result == 0) {
+            isPlaying_ = true;
+            LOGD("Playback started");
+        } else {
+            LOGD("Playback start failed with error code: %d", result);
+        }
     }
 
     void Synthesizer::stop() {
         isPlaying_ = false;
+        player_->stop();
         LOGD("Playback stopped");
     }
 

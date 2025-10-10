@@ -1,7 +1,7 @@
 #include <jni.h>
 #include <memory>
-#include "synthesizer/synthesizer.h"
-#include "synthesizer/logger.h"
+#include "synthesizer.h"
+#include "logger.h"
 
 namespace {
     constexpr synthesizer::Wavetable toWavetable(int wavetable) {

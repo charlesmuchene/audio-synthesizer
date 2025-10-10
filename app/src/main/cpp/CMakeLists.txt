@@ -10,6 +10,8 @@ find_package(oboe REQUIRED CONFIG)
 # Creates and names a library, sets it as either STATIC
 # or SHARED, and provides the relative paths to its source code.
 add_library(synthesizer SHARED
+        src/oscillator.cpp
+        src/oboe-player.cpp
         src/synthesizer.cpp
         src/synth-bridge.cpp)
 
