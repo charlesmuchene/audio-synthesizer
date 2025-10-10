@@ -24,3 +24,7 @@ The project follows a clean architecture pattern, with the code organized into t
 *   `domain`: Contains the core synthesizer logic.
 *   `models`: Defines the data structures, such as `Wavetable`.
 *   `ui`: Contains all the Jetpack Compose UI elements, separated into `panels`, `stateholder`, and `theme`.
+
+## License
+
+This project is licensed under the Apache License, Version 2.0. See the [LICENSE](LICENSE) file for details.
