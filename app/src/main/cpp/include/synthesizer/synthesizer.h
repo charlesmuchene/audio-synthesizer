@@ -1,5 +1,4 @@
-#ifndef SYNTHESIZER_SYNTHESIZER_H
-#define SYNTHESIZER_SYNTHESIZER_H
+#pragma once
 
 namespace synthesizer {
 
@@ -33,5 +32,3 @@ namespace synthesizer {
     };
 
 } // namespace synthesizer
-
-#endif //SYNTHESIZER_SYNTHESIZER_H
