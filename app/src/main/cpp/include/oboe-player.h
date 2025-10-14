@@ -10,7 +10,7 @@ class OboePlayer : public oboe::AudioStreamDataCallback, public AudioPlayer {
 public:
     static constexpr auto channelCount = oboe::ChannelCount::Mono;
 
-    OboePlayer(std::shared_ptr<AudioSource>, int samplingRate);
+    OboePlayer(std::shared_ptr<AudioSource>, int sampleRate);
     ~OboePlayer() override;
 
     int32_t play() override;

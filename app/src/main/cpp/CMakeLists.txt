@@ -13,6 +13,7 @@ add_library(synthesizer SHARED
         src/oscillator.cpp
         src/oboe-player.cpp
         src/synthesizer.cpp
+        src/wavetable-factory.cpp
         src/synth-bridge.cpp)
 
 # Add the include directory.

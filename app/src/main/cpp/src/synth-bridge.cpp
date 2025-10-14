@@ -3,33 +3,19 @@
 #include "synthesizer.h"
 #include "logger.h"
 
-namespace {
-    constexpr synthesizer::Wavetable toWavetable(int wavetable) {
-        switch (wavetable) {
-            case 0:
-                return synthesizer::Wavetable::SINE;
-            case 1:
-                return synthesizer::Wavetable::SQUARE;
-            case 2:
-                return synthesizer::Wavetable::SAWTOOTH;
-            case 3:
-                return synthesizer::Wavetable::TRIANGLE;
-            case 4:
-                return synthesizer::Wavetable::NOISE;
-            default:
-                return synthesizer::Wavetable::SINE;
-        }
-    }
-} // namespace
-
 extern "C" {
 
 JNIEXPORT jlong JNICALL
 Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativeCreate(JNIEnv *env,
                                                                                    jobject thiz) {
-    auto synthesizer_ptr = std::make_unique<synthesizer::Synthesizer>();
-    LOGD("Created synthesizer instance at %p", synthesizer_ptr.get());
-    return reinterpret_cast<jlong>(synthesizer_ptr.release());
+    auto synthesizer = std::make_unique<synthesizer::Synthesizer>();
+    if (not synthesizer) {
+        LOGD("Failed to create synthesizer instance");
+        synthesizer.reset(nullptr);
+    } else {
+        LOGD("Created synthesizer instance at %p", synthesizer.get());
+    }
+    return reinterpret_cast<jlong>(synthesizer.release());
 }
 
 JNIEXPORT void JNICALL
@@ -50,6 +36,8 @@ Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativePlay
     auto* synthesizer = reinterpret_cast<synthesizer::Synthesizer*>(handle);
     if (synthesizer) {
         synthesizer->play();
+    } else {
+        LOGD("Synthesizer not created.");
     }
 }
 
@@ -60,6 +48,8 @@ Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativeStop
     auto* synthesizer = reinterpret_cast<synthesizer::Synthesizer*>(handle);
     if (synthesizer) {
         synthesizer->stop();
+    } else {
+        LOGD("Synthesizer not created.");
     }
 }
 
@@ -71,6 +61,7 @@ Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativeIsPl
     if (synthesizer) {
         return synthesizer->isPlaying();
     }
+    LOGD("Synthesizer not created.");
     return false;
 }
 
@@ -79,7 +70,9 @@ Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativeSetW
         JNIEnv *env, jobject thiz, jlong handle, jint wavetable) {
     auto* synthesizer = reinterpret_cast<synthesizer::Synthesizer*>(handle);
     if (synthesizer) {
-        synthesizer->setWavetable(toWavetable(wavetable));
+        synthesizer->setWavetable(static_cast<synthesizer::Wavetable>(wavetable));
+    } else {
+        LOGD("Synthesizer not created.");
     }
 }
 
@@ -88,7 +81,9 @@ Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativeSetF
         JNIEnv *env, jobject thiz, jlong handle, jfloat frequency_in_hz) {
     auto* synthesizer = reinterpret_cast<synthesizer::Synthesizer*>(handle);
     if (synthesizer) {
-        synthesizer->setFrequency(frequency_in_hz);
+        synthesizer->setFrequency(static_cast<float>(frequency_in_hz));
+    } else {
+        LOGD("Synthesizer not created.");
     }
 }
 
@@ -99,7 +94,9 @@ Java_com_charlesmuchene_synthesizer_domain_NativeWavetableSynthesizer_nativeSetV
                                                                                       jfloat volume_in_db) {
     auto* synthesizer = reinterpret_cast<synthesizer::Synthesizer*>(handle);
     if (synthesizer) {
-        synthesizer->setVolume(volume_in_db);
+        synthesizer->setVolume(static_cast<float>(volume_in_db));
+    } else {
+        LOGD("Synthesizer not created.");
     }
 }
 

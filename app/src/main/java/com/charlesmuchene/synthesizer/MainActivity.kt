@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.charlesmuchene.synthesizer.domain.NativeWavetableSynthesizer
 import com.charlesmuchene.synthesizer.domain.SynthesizerLifecycleObserver
 import com.charlesmuchene.synthesizer.ui.panels.ControlsPanel
+import com.charlesmuchene.synthesizer.ui.panels.VisualizerPanel
 import com.charlesmuchene.synthesizer.ui.panels.WavetablePanel
 import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolder
 import com.charlesmuchene.synthesizer.ui.stateholder.WavetableStateHolderFactory
@@ -53,10 +54,15 @@ fun MainScreen(modifier: Modifier = Modifier, stateHolder: WavetableStateHolder)
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(8.dp)
     ) {
+        VisualizerPanel(
+            modifier = Modifier.weight(.3f),
+            wavetable = stateHolder.selectedWavetable
+        )
+        Spacer(modifier = Modifier.height(8.dp))
         ControlsPanel(
-            modifier = Modifier.weight(.5f),
+            modifier = Modifier.weight(.4f),
             volume = stateHolder.volume,
             isPlaying = stateHolder.isPlaying,
             frequency = stateHolder.frequency,
@@ -66,7 +72,7 @@ fun MainScreen(modifier: Modifier = Modifier, stateHolder: WavetableStateHolder)
         )
         Spacer(modifier = Modifier.height(4.dp))
         WavetablePanel(
-            modifier = Modifier.weight(.5f),
+            modifier = Modifier.weight(.3f),
             wavetable = stateHolder.selectedWavetable,
             onSelect = stateHolder::onWavetableChange
         )

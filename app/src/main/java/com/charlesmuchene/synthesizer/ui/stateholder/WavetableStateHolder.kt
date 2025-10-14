@@ -31,7 +31,7 @@ class WavetableStateHolder(
     var isPlaying by mutableStateOf(false)
         private set
 
-    var volume by mutableFloatStateOf(.3f)
+    var volume by mutableFloatStateOf(.8f)
         private set
 
     var selectedWavetable by mutableStateOf<Wavetable>(Sine)
@@ -43,6 +43,10 @@ class WavetableStateHolder(
                 isPlaying = it
             }
         }
+
+        onVolumeChange(volume)
+        onFrequencyChange(frequency)
+        onWavetableChange(selectedWavetable)
     }
 
     fun onWavetableChange(newWavetable: Wavetable) {
